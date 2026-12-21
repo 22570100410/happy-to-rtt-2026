@@ -1,0 +1,6 @@
+# Local-only helper scripts and offline bundle
+*.bat
+*.mjs
+*_离线纪念版.html
+.DS_Store
+Thumbs.db

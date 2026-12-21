@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1426" />
+  <title>4399 圣诞特供 · 给臭青蛙与狗崽子的 2026 礼物</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Full-viewport snowfall, stars & fireworks canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Retro 4399 Cozy Top Chrome -->
+  <header class="top-bar" id="top-bar">
+    <div class="brand-4399">
+      <span class="badge-4399">4399</span>
+      <span class="brand-title">啾啾特供 <small>v2.0</small></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn hidden" id="nav-act1-btn" title="重看时光动画">🎬 动画</button>
+      <button type="button" class="pill-btn hidden" id="nav-act2-btn" title="回到圣诞树">🎄 圣诞树</button>
+      <button type="button" class="pill-btn hidden" id="nav-act3-btn" title="看圣诞信与兑换券">💌 终极礼</button>
+      <button type="button" class="pill-btn music-btn" id="music-toggle" aria-label="背景音乐开关">
+        <span id="music-icon">🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-shell">
+    <!-- ==================== ACT 0: 4399 PASSCODE GATE ==================== -->
+    <section id="act-0" class="act-screen active" aria-label="圣诞暗号锁">
+      <div class="gate-card glass-panel">
+        <div class="retro-ribbon">★ 2026 CHRISTMAS · 4399 独家首发 ★</div>
+        <div class="gate-emblem" aria-hidden="true">
+          <div class="mini-frog-badge">🐸</div>
+          <span class="plus-sign">+</span>
+          <div class="mini-dog-badge">🐶</div>
+          <span class="plus-sign">=</span>
+          <div class="mini-gift-badge">🎁</div>
+        </div>
+        <h1 class="gate-title">臭青蛙与狗崽子的<br />2026 圣诞特别篇</h1>
+        <p class="gate-subtitle">
+          2024 年 1 月做 PPT 时，导入手机看不了动画，只能让你凑合着看；<br />
+          快三年过去啦——这一次，在手机里就能直接点、直接玩、直接发光。
+        </p>
+
+        <form id="passcode-form" class="passcode-box" autocomplete="off">
+          <label for="passcode-input" class="riddle-label">
+            <span class="lock-dot">🔒</span> 专属暗号解锁：<strong>臭青蛙 + 狗崽子 = ？</strong>
+          </label>
+          <div class="input-row">
+            <input
+              type="text"
+              id="passcode-input"
+              placeholder="输入只有你懂的答案..."
+              maxlength="16"
+              enterkeyhint="go"
+              autocomplete="off"
+            />
+            <button type="submit" class="primary-btn" id="unlock-btn">进入 🎄</button>
+          </div>
+          <p id="passcode-feedback" class="feedback-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="gate-footer-note">
+          🎧 建议打开声音体验圣诞八音盒 · 手机竖屏效果最佳
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 1: LINEAR CODE-ANIMATION TIME MACHINE ==================== -->
+    <section id="act-1" class="act-screen" aria-label="时光机代码动画">
+      <div class="act1-progress" aria-label="动画进度">
+        <button type="button" class="step-dot active" data-scene="0" aria-label="第1幕"></button>
+        <button type="button" class="step-dot" data-scene="1" aria-label="第2幕"></button>
+        <button type="button" class="step-dot" data-scene="2" aria-label="第3幕"></button>
+        <button type="button" class="step-dot" data-scene="3" aria-label="第4幕"></button>
+        <span class="step-counter" id="scene-counter">01 / 04</span>
+      </div>
+
+      <!-- Scene 1-0: 2024 vs 2026 Frog Evolution Slider -->
+      <article class="scene-card active" id="scene-0">
+        <div class="scene-tag">SCENE 01 · 2024.01.03 → 2026.12.25</div>
+        <h2 class="scene-title">“现在技术上来了，能不能做得更好？”</h2>
+        <p class="scene-lead">
+          你看完 2024 年那份抽象 PPT 后随口打趣了一句。<br />
+          来，<strong>左右拖动下面滑块</strong>，亲自验收一下 2026 圣诞重制版画质 👇
+        </p>
+
+        <div class="compare-stage" id="compare-stage">
+          <!-- Bottom Layer: 2026 HD Animated SVG Christmas Frog & Puppy -->
+          <div class="compare-layer layer-after" aria-label="2026圣诞代码重制版小青蛙与小狗">
+            <div class="remaster-art-wrap" id="remaster-frog-mount"></div>
+            <span class="corner-badge badge-2026">2026 · 重制 2.0 ✨</span>
+          </div>
+
+          <!-- Top Clipped Layer: Authentic 2024 PPT Slide 4 -->
+          <div class="compare-layer layer-before" id="compare-before">
+            <img src="assets/frog_2024_ppt.png" alt="2024年1月3日原版PPT青蛙" draggable="false" />
+            <span class="corner-badge badge-2024">2024 · 原版 PPT</span>
+          </div>
+
+          <!-- Draggable Divider -->
+          <div class="compare-divider" id="compare-divider" role="slider" aria-label="对比滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" tabindex="0">
+            <div class="divider-line"></div>
+            <div class="divider-knob">⇄</div>
+          </div>
+        </div>
+
+        <div class="compare-controls">
+          <button type="button" class="ghost-btn" id="quick-upgrade-btn">✨ 一键切换 2026 重制版</button>
+        </div>
+
+        <p class="scene-caption">
+          当年在第四页嘴硬写着“PPT 不好弄是真的，不过问题不大”；<br />
+          三年后，我用代码亲自给你重画了一只<strong>会眨眼、会摇小手、还会发光</strong>的圣诞小青蛙。
+        </p>
+        <div class="scene-nav">
+          <button type="button" class="primary-btn next-scene-btn" data-next="1">继续穿越时光 →</button>
+        </div>
+      </article>
+
+      <!-- Scene 1-1: 2024.01 Winter Origin Timeline -->
+      <article class="scene-card" id="scene-1">
+        <div class="scene-tag">SCENE 02 · 2024.01 寒假起点</div>
+        <h2 class="scene-title">那场滚烫过我整个青春的冬天</h2>
+        <p class="scene-lead">
+          哪怕中间隔了那么长的一段空白，2024 年 1 月你给我的那些偏爱，我其实一件都没忘：
+        </p>
+
+        <div class="origin-timeline" id="origin-timeline">
+          <!-- Populated dynamically from STORY_DATA.originItems -->
+        </div>
+
+        <p class="scene-caption">
+          有些人的出现像阵风，但你从一开始，就在我心里留下了最亮的一笔。
+        </p>
+        <div class="scene-nav">
+          <button type="button" class="ghost-btn prev-scene-btn" data-prev="0">← 上一幕</button>
+          <button type="button" class="primary-btn next-scene-btn" data-next="2">翻到 2026 年夏天 →</button>
+        </div>
+      </article>
+
+      <!-- Scene 1-2: 2026.07.24 Tarot Seven of Swords + 98 Days -->
+      <article class="scene-card" id="scene-2">
+        <div class="scene-tag">SCENE 03 · 2026.07.24 凌晨三点的伏笔</div>
+        <h2 class="scene-title">连塔罗牌“宝剑七”都算错了</h2>
+        <p class="scene-lead">
+          那天凌晨三点，你连塔罗牌抽到“没可能”都不肯信。<br />
+          <strong>点一下这张塔罗牌</strong>，把当年的坏预言敲碎吧 ✨
+        </p>
+
+        <div class="tarot-arena" id="tarot-arena">
+          <canvas id="tarot-shatter-canvas" aria-hidden="true"></canvas>
+          <button type="button" class="tarot-card" id="tarot-card" aria-label="点击打破塔罗牌宝剑七">
+            <div class="tarot-inner">
+              <div class="tarot-border">
+                <div class="tarot-roman">VII</div>
+                <div class="tarot-swords-svg" aria-hidden="true">
+                  <svg viewBox="0 0 120 150" width="96" height="120">
+                    <defs>
+                      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffe799" />
+                        <stop offset="50%" stop-color="#f5b841" />
+                        <stop offset="100%" stop-color="#c97e1c" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="75" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7" />
+                    <!-- 7 Stylized Crossing Swords -->
+                    <g stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="60" y1="18" x2="60" y2="128" />
+                      <line x1="51" y1="106" x2="69" y2="106" />
+                      <line x1="36" y1="26" x2="48" y2="122" />
+                      <line x1="84" y1="26" x2="72" y2="122" />
+                      <line x1="20" y1="42" x2="38" y2="116" />
+                      <line x1="100" y1="42" x2="82" y2="116" />
+                      <line x1="26" y1="86" x2="94" y2="52" opacity="0.85" />
+                      <line x1="94" y1="86" x2="26" y2="52" opacity="0.85" />
+                    </g>
+                    <polygon points="60,8 63,16 60,20 57,16" fill="#ffe799" />
+                  </svg>
+                </div>
+                <div class="tarot-name">宝剑七</div>
+                <div class="tarot-sub">点击打破预言 ✨</div>
+              </div>
+            </div>
+          </button>
+
+          <div class="tarot-reveal hidden" id="tarot-reveal">
+            <div class="days-counter-badge">
+              <span>2026.07.24</span>
+              <span class="days-bridge">━━ 整整 <strong>98</strong> 天 ━━</span>
+              <span>2026.10.31</span>
+            </div>
+            <p class="tarot-quote">
+              “让我甘心一次……”<br />
+              你看，塔罗牌这次算得一点都不准。<br />
+              <strong>98 天后，我真的回来敲门了。</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="scene-nav">
+          <button type="button" class="ghost-btn prev-scene-btn" data-prev="1">← 上一幕</button>
+          <button type="button" class="primary-btn next-scene-btn" data-next="3">进入跨零点时刻 →</button>
+        </div>
+      </article>
+
+      <!-- Scene 1-3: Midnight Crossing "会呀" Terminal Animation -->
+      <article class="scene-card" id="scene-3">
+        <div class="scene-tag">SCENE 04 · 跨越零点的 95 秒</div>
+        <h2 class="scene-title">那条终于重新接通的专线</h2>
+
+        <div class="terminal-window" id="midnight-terminal">
+          <div class="terminal-bar">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+            <span class="t-title">special-line.log · 2026-10-31</span>
+          </div>
+          <div class="terminal-clock-wrap">
+            <div class="clock-date" id="clock-date">2026-10-31</div>
+            <div class="clock-time" id="clock-time">23:59:14</div>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+
+        <div class="midnight-after hidden" id="midnight-after">
+          <p class="scene-caption">
+            95 秒，跨过一个零点，也跨过了将近三年。<br />
+            2024 年的 PPT 里我嘴硬说“圣诞树不是我做不出来”——<br />
+            <strong>今年，我真的给你点亮一棵。</strong>
+          </p>
+          <div class="scene-nav">
+            <button type="button" class="ghost-btn" id="replay-midnight-btn">↺ 重播零点</button>
+            <button type="button" class="primary-btn glow-btn" id="enter-act2-btn">🎄 点亮 2026 圣诞树 →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== ACT 2: INTERACTIVE CHRISTMAS TREE & 5 POLAROIDS ==================== -->
+    <section id="act-2" class="act-screen" aria-label="点亮圣诞树">
+      <div class="tree-header">
+        <div class="scene-tag">ACT II · 补上 2024 年欠你的圣诞树</div>
+        <h2 class="tree-title">点亮挂在树上的 5 份回忆盲盒</h2>
+        <p class="tree-sub" id="tree-status-text">
+          不分先后，想戳哪个点哪个 · 已点亮 <strong id="lit-count">0</strong> / 5
+        </p>
+      </div>
+
+      <div class="tree-stage">
+        <!-- Tree-Top Finale Star Button -->
+        <button type="button" class="tree-star-btn locked" id="tree-star-btn" aria-label="树顶圣诞星">
+          <span class="star-halo"></span>
+          <span class="star-glyph">★</span>
+          <span class="star-tip" id="star-tip">集齐 5 个挂件解锁</span>
+        </button>
+
+        <!-- Glowing Layered Christmas Tree SVG -->
+        <div class="tree-svg-wrap" id="tree-svg-wrap">
+          <svg viewBox="0 0 360 420" class="christmas-tree-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="treeGlow" cx="50%" cy="48%" r="50%">
+                <stop offset="0%" stop-color="#ffd670" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#ffd670" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="pineTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#359c71" />
+                <stop offset="100%" stop-color="#1b5941" />
+              </linearGradient>
+              <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2b8460" />
+                <stop offset="100%" stop-color="#144734" />
+              </linearGradient>
+              <linearGradient id="pineBot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#236e50" />
+                <stop offset="100%" stop-color="#0f3628" />
+              </linearGradient>
+              <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5c3825" />
+                <stop offset="50%" stop-color="#7c4c33" />
+                <stop offset="100%" stop-color="#4a2b1c" />
+              </linearGradient>
+              <filter id="bulbGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Ambient glow -->
+            <ellipse cx="180" cy="220" rx="165" ry="175" fill="url(#treeGlow)" />
+            <!-- Snow ground -->
+            <ellipse cx="180" cy="396" rx="145" ry="20" fill="#d9e8ff" opacity="0.16" />
+            <!-- Trunk -->
+            <rect x="156" y="346" width="48" height="48" rx="8" fill="url(#trunkGrad)" />
+
+            <!-- Pine Layers -->
+            <path d="M180 218 L48 354 Q180 374 312 354 Z" fill="url(#pineBot)" />
+            <path d="M180 128 L72 268 Q180 286 288 268 Z" fill="url(#pineMid)" />
+            <path d="M180 44 L102 174 Q180 190 258 174 Z" fill="url(#pineTop)" />
+
+            <!-- Soft Snow Trim Highlights -->
+            <path d="M104 170 Q140 182 180 179 Q220 182 256 170" fill="none" stroke="#eef6ff" stroke-width="3.5" stroke-linecap="round" opacity="0.55" />
+            <path d="M74 264 Q126 279 180 275 Q234 279 286 264" fill="none" stroke="#eef6ff" stroke-width="3.5" stroke-linecap="round" opacity="0.48" />
+            <path d="M52 351 Q116 367 180 364 Q244 367 308 351" fill="none" stroke="#eef6ff" stroke-width="4" stroke-linecap="round" opacity="0.42" />
+
+            <!-- 5 Interactive Garland Light Strings (light up 1 by 1 as ornaments open!) -->
+            <g class="garland" id="garland-0">
+              <path d="M132 120 Q180 142 228 118" fill="none" stroke="#ffd670" stroke-width="2" opacity="0.4" />
+              <circle cx="144" cy="126" r="4" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="168" cy="133" r="4.5" fill="#ff8fa3" filter="url(#bulbGlow)" />
+              <circle cx="195" cy="132" r="4" fill="#8ef6d0" filter="url(#bulbGlow)" />
+              <circle cx="218" cy="124" r="4.2" fill="#ffd670" filter="url(#bulbGlow)" />
+            </g>
+            <g class="garland" id="garland-1">
+              <path d="M106 184 Q180 212 254 182" fill="none" stroke="#ff9fb0" stroke-width="2" opacity="0.4" />
+              <circle cx="122" cy="193" r="4.5" fill="#ff9fb0" filter="url(#bulbGlow)" />
+              <circle cx="152" cy="202" r="4" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="184" cy="204" r="4.5" fill="#9ee9ff" filter="url(#bulbGlow)" />
+              <circle cx="216" cy="199" r="4" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="242" cy="189" r="4.5" fill="#ff8fa3" filter="url(#bulbGlow)" />
+            </g>
+            <g class="garland" id="garland-2">
+              <path d="M90 242 Q180 272 270 238" fill="none" stroke="#8ef6d0" stroke-width="2" opacity="0.4" />
+              <circle cx="106" cy="251" r="4.5" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="142" cy="262" r="4.5" fill="#8ef6d0" filter="url(#bulbGlow)" />
+              <circle cx="180" cy="265" r="4.5" fill="#ff9fb0" filter="url(#bulbGlow)" />
+              <circle cx="218" cy="260" r="4.5" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="254" cy="247" r="4.5" fill="#9ee9ff" filter="url(#bulbGlow)" />
+            </g>
+            <g class="garland" id="garland-3">
+              <path d="M74 300 Q180 332 286 296" fill="none" stroke="#ffd670" stroke-width="2" opacity="0.4" />
+              <circle cx="92" cy="309" r="4.8" fill="#ff9fb0" filter="url(#bulbGlow)" />
+              <circle cx="132" cy="321" r="4.5" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="176" cy="325" r="4.8" fill="#9ee9ff" filter="url(#bulbGlow)" />
+              <circle cx="222" cy="320" r="4.5" fill="#ff9fb0" filter="url(#bulbGlow)" />
+              <circle cx="266" cy="306" r="4.8" fill="#ffd670" filter="url(#bulbGlow)" />
+            </g>
+            <g class="garland" id="garland-4">
+              <path d="M62 344 Q180 368 298 342" fill="none" stroke="#9ee9ff" stroke-width="2" opacity="0.4" />
+              <circle cx="84" cy="350" r="4.5" fill="#8ef6d0" filter="url(#bulbGlow)" />
+              <circle cx="128" cy="358" r="4.8" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="180" cy="360" r="5" fill="#ff9fb0" filter="url(#bulbGlow)" />
+              <circle cx="232" cy="357" r="4.8" fill="#ffd670" filter="url(#bulbGlow)" />
+              <circle cx="276" cy="349" r="4.5" fill="#9ee9ff" filter="url(#bulbGlow)" />
+            </g>
+          </svg>
+
+          <!-- 5 Interactive Hanging Ornament Buttons positioned over the tree -->
+          <div class="ornaments-layer" id="ornaments-layer">
+            <!-- Populated from STORY_DATA.ornaments -->
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-footer-tools">
+        <button type="button" class="ghost-btn small-btn" id="compare-2024-tree-btn">👀 对比 2024 纸片圣诞树</button>
+        <button type="button" class="primary-btn small-btn hidden" id="go-finale-shortcut">🌟 查看圣诞终极回信 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: GRAND FINALE (LETTER + SCRATCH COUPONS + COUNTDOWN) ==================== -->
+    <section id="act-3" class="act-screen" aria-label="圣诞终极大礼">
+      <div class="finale-hero">
+        <div class="scene-tag">ACT III · 树顶圣诞星已点亮 ✨</div>
+        <h2 class="finale-title">Merry Christmas, 啾啾</h2>
+        <p class="finale-sub">2024 年欠你的圣诞礼物，2026 年连本带利一起送给你</p>
+      </div>
+
+      <!-- #11 Handwritten-Style Christmas Letter -->
+      <article class="letter-envelope" id="letter-card">
+        <div class="letter-stamp">
+          <span>🎄 2026.12.25</span>
+          <span>FROM 清泉</span>
+        </div>
+        <h3 class="letter-salutation">致我的臭青蛙 &amp; 狗崽子：</h3>
+        <div class="letter-body" id="letter-body">
+          <!-- Populated from STORY_DATA.letterParagraphs -->
+        </div>
+        <div class="letter-sign">
+          <div>爱你的清泉</div>
+          <small>2026 年圣诞夜 · 写于上海</small>
+        </div>
+      </article>
+
+      <!-- #10 3 Scratch-Off New Year Wenzhou Coupons -->
+      <section class="coupons-section">
+        <div class="section-head">
+          <h3>🎟️ 元旦温州特权兑换券</h3>
+          <p>用手指（或鼠标）刮开金色涂层，看看抽中了什么特权 👇</p>
+        </div>
+        <div class="coupons-grid" id="coupons-grid">
+          <!-- Populated with Canvas scratch cards -->
+        </div>
+        <div class="coupons-actions">
+          <button type="button" class="ghost-btn small-btn" id="reveal-all-coupons-btn">✨ 一键全部刮开</button>
+        </div>
+      </section>
+
+      <!-- #12 Live Wenzhou South Countdown -->
+      <section class="countdown-panel glass-panel" id="countdown-panel">
+        <div class="countdown-label">🚄 距离温州南站见面还有</div>
+        <div class="countdown-digits" id="countdown-digits">
+          <div class="cd-box"><span id="cd-days">--</span><small>天</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-hours">--</span><small>时</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-mins">--</span><small>分</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-secs">--</span><small>秒</small></div>
+        </div>
+        <div class="countdown-meta" id="countdown-meta">
+          📍 2027-01-01 11:55 · 双人靠窗座已备好，我提前等你
+        </div>
+      </section>
+
+      <!-- Finale Action Footer -->
+      <div class="finale-footer">
+        <button type="button" class="primary-btn" id="more-fireworks-btn">🎆 再放一场圣诞烟花</button>
+        <div class="finale-links">
+          <button type="button" class="ghost-btn small-btn" id="replay-act1-btn">🎬 重看时光动画</button>
+          <button type="button" class="ghost-btn small-btn" id="back-to-tree-btn">🎄 回到圣诞树</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== POLAROID / COMPARISON MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="polaroid-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="polaroid-sheet" id="polaroid-sheet">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+      <div class="polaroid-photo" id="modal-visual"></div>
+      <div class="polaroid-meta">
+        <span class="polaroid-date" id="modal-date"></span>
+        <span class="polaroid-tag" id="modal-tag"></span>
+      </div>
+      <h3 class="polaroid-title" id="modal-title"></h3>
+      <div class="polaroid-text" id="modal-text"></div>
+      <div class="polaroid-extra" id="modal-extra"></div>
+      <button type="button" class="primary-btn full-btn" id="modal-confirm-btn">收进回忆里 ✨</button>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/story-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
