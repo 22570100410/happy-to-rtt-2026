@@ -86,23 +86,33 @@
     },
 
     startMusic() {
-      if (this.playing) return;
-      if (!this.ensureContext()) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return false;
+      if (this.playing) return ctx.state === "running";
+      // If browser hasn't unlocked AudioContext yet, wait until resumed
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
       this.playing = true;
       const tick = () => {
         if (!this.playing) return;
-        const [freq, beats] = MELODY[this.stepIndex % MELODY.length];
-        if (freq > 0) {
-          this.playBell(freq, Math.min(1.4, beats * 0.55 + 0.35), 0.045, 0);
-          // Warm soft bass harmony on strong notes
-          if (this.stepIndex % 4 === 0) {
-            this.playBell(freq / 2, 1.0, 0.018, 0.02);
+        if (this.ctx && this.ctx.state === "running") {
+          const [freq, beats] = MELODY[this.stepIndex % MELODY.length];
+          if (freq > 0) {
+            this.playBell(freq, Math.min(1.4, beats * 0.55 + 0.35), 0.045, 0);
+            if (this.stepIndex % 4 === 0) {
+              this.playBell(freq / 2, 1.0, 0.018, 0.02);
+            }
           }
+          this.stepIndex++;
+          this.timer = setTimeout(tick, beats * this.tempoMs);
+        } else {
+          // Retry softly once audio unlocks
+          this.timer = setTimeout(tick, 220);
         }
-        this.stepIndex++;
-        this.timer = setTimeout(tick, beats * this.tempoMs);
       };
       tick();
+      return true;
     },
 
     stopMusic() {

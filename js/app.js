@@ -478,14 +478,39 @@
     }
   }
 
-  // ==================== MUSIC BUTTON ====================
+  // ==================== MUSIC BUTTON (DEFAULT ON) ====================
   const musicToggle = document.getElementById("music-toggle");
   const musicIcon = document.getElementById("music-icon");
+  let userMuted = false;
+
   function syncMusicIcon(isPlaying) {
     musicIcon.textContent = isPlaying ? "🎵" : "🔇";
   }
+
+  function tryAutoStartMusic() {
+    if (userMuted) return;
+    SFX.startMusic();
+    syncMusicIcon(true);
+  }
+
+  // Attempt immediate start + WeChat bridge + first user touch/click/key anywhere
+  tryAutoStartMusic();
+  document.addEventListener("WeixinJSBridgeReady", tryAutoStartMusic, false);
+  ["pointerdown", "touchstart", "keydown", "click"].forEach((evt) => {
+    window.addEventListener(
+      evt,
+      (e) => {
+        if (userMuted) return;
+        if (e.target && e.target.closest && e.target.closest("#music-toggle")) return;
+        tryAutoStartMusic();
+      },
+      { capture: true, passive: true }
+    );
+  });
+
   musicToggle.addEventListener("click", () => {
     const on = SFX.toggleMusic();
+    userMuted = !on;
     syncMusicIcon(on);
     showToast(on ? "🎵 圣诞八音盒已开启" : "🔇 已静音");
   });
@@ -509,8 +534,10 @@
       passcodeFeedback.classList.add("ok");
       passcodeFeedback.textContent = "✨ 暗号正确！欢迎光临啾啾的 2026 圣诞夜~";
       SFX.playUnlockChime();
-      SFX.startMusic();
-      syncMusicIcon(true);
+      if (!userMuted) {
+        SFX.startMusic();
+        syncMusicIcon(true);
+      }
       burstCelebration(2);
       setTimeout(() => {
         state.currentScene = 0;
