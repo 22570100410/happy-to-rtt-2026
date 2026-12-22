@@ -15,6 +15,8 @@
     midnightTimers: [],
     openedOrnaments: new Set(),
     finaleUnlocked: false,
+    act4Visited: false,
+    permanentUpgraded: false,
     wrongCount: 0,
     sliderPct: 54,
     couponsInit: false
@@ -444,7 +446,7 @@
 
   function switchAct(actNum) {
     state.currentAct = actNum;
-    [0, 1, 2, 3].forEach((n) => {
+    [0, 1, 2, 3, 4].forEach((n) => {
       const el = document.getElementById(`act-${n}`);
       if (el) el.classList.toggle("active", n === actNum);
     });
@@ -455,7 +457,7 @@
       navAct3Btn.classList.toggle("hidden", !state.finaleUnlocked);
       navAct1Btn.classList.toggle("active-tab", actNum === 1);
       navAct2Btn.classList.toggle("active-tab", actNum === 2);
-      navAct3Btn.classList.toggle("active-tab", actNum === 3);
+      navAct3Btn.classList.toggle("active-tab", actNum === 3 || actNum === 4);
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -469,6 +471,10 @@
         state.couponsInit = true;
       }
       burstCelebration(3);
+    }
+    if (actNum === 4) {
+      state.act4Visited = true;
+      animateHotfixDiff();
     }
   }
 
@@ -1129,4 +1135,85 @@
   });
   document.getElementById("back-to-tree-btn").addEventListener("click", () => switchAct(2));
   document.getElementById("more-fireworks-btn").addEventListener("click", () => burstCelebration(5));
+
+  // ==================== ACT 4: HIDDEN TWIST (12.22 HOTFIX) ====================
+  const hotfixDiffBody = document.getElementById("hotfix-diff-body");
+  const hotfixLetterBody = document.getElementById("hotfix-letter-body");
+  const upgradeActionBox = document.getElementById("upgrade-action-box");
+  const permanentZone = document.getElementById("permanent-zone");
+  const permBadgesList = document.getElementById("perm-badges-list");
+
+  hotfixDiffBody.innerHTML = DATA.hotfix.diffLines
+    .map((ln) => `<div class="diff-line diff-${ln.kind}">${ln.text}</div>`)
+    .join("");
+
+  hotfixLetterBody.innerHTML = DATA.hotfix.paragraphs
+    .map((txt) => `<p>${txt}</p>`)
+    .join("");
+
+  permBadgesList.innerHTML = DATA.hotfix.upgradedBadges
+    .map(
+      (b) => `
+      <div class="perm-badge-card">
+        <div class="perm-badge-icon">${b.icon}</div>
+        <div class="perm-badge-info">
+          <h4>${b.title}</h4>
+          <span>${b.tag}</span>
+        </div>
+      </div>`
+    )
+    .join("");
+
+  function animateHotfixDiff() {
+    const lines = hotfixDiffBody.querySelectorAll(".diff-line");
+    lines.forEach((el) => el.classList.remove("visible"));
+    lines.forEach((el, idx) => {
+      setTimeout(() => {
+        el.classList.add("visible");
+        if (idx > 0) SFX.playTypeTick();
+      }, 160 + idx * 340);
+    });
+  }
+
+  // Forward Reunion Timer since 2026-11-01 00:00:49+08:00
+  const reunionMs = new Date(DATA.reunionIso).getTime();
+  const ruDays = document.getElementById("ru-days");
+  const ruHours = document.getElementById("ru-hours");
+  const ruMins = document.getElementById("ru-mins");
+  const ruSecs = document.getElementById("ru-secs");
+
+  function tickReunionTimer() {
+    const elapsed = Math.max(0, Date.now() - reunionMs);
+    const secTotal = Math.floor(elapsed / 1000);
+    const days = Math.floor(secTotal / 86400);
+    const hours = Math.floor((secTotal % 86400) / 3600);
+    const mins = Math.floor((secTotal % 3600) / 60);
+    const secs = secTotal % 60;
+    ruDays.textContent = String(days).padStart(2, "0");
+    ruHours.textContent = String(hours).padStart(2, "0");
+    ruMins.textContent = String(mins).padStart(2, "0");
+    ruSecs.textContent = String(secs).padStart(2, "0");
+  }
+  tickReunionTimer();
+  setInterval(tickReunionTimer, 1000);
+
+  document.getElementById("enter-act4-btn").addEventListener("click", () => {
+    SFX.playUnlockChime();
+    switchAct(4);
+  });
+
+  document.getElementById("upgrade-permanent-btn").addEventListener("click", () => {
+    state.permanentUpgraded = true;
+    upgradeActionBox.classList.add("hidden");
+    permanentZone.classList.remove("hidden");
+    burstCelebration(5);
+    showToast("♾️ 已升级为永久有效！慢一点也没关系，终点都是你 ✨");
+    setTimeout(() => {
+      permanentZone.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 180);
+  });
+
+  document.getElementById("act4-fireworks-btn").addEventListener("click", () => burstCelebration(5));
+  document.getElementById("act4-back-letter-btn").addEventListener("click", () => switchAct(3));
+  document.getElementById("act4-back-tree-btn").addEventListener("click", () => switchAct(2));
 })();
